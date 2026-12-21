@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.2/schema.json",
+  "schema_version": "v2.2",
+  "name_for_human": "Product workbench",
+  "description_for_human": "Submit a product idea and check where product changes are up to.",
+  "description_for_model": "Use createIdea only after the user has seen the draft brief and asked to submit it. Use listMyItems and getItem to report status. These actions never approve anything.",
+  "functions": [
+    {
+      "name": "createIdea",
+      "description": "Submit an idea with its five facts to the workbench. Returns the new item id and its computed risk class.",
+      "capabilities": {
+        "confirmation": { "type": "AdaptiveCard", "title": "Submit to the workbench?", "body": "Submit **{{function.parameters.title}}** for a draft brief and approval?" }
+      }
+    },
+    { "name": "listMyItems", "description": "List the user's product changes with gate, risk class and who each is waiting for." },
+    { "name": "getItem", "description": "Get one product change by id, with gate history and guard flags." }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": { "type": "OAuthPluginVault", "reference_id": "${{WORKBENCH_OAUTH_REGISTRATION_ID}}" },
+      "spec": { "url": "openapi.yaml" },
+      "run_for_functions": ["createIdea", "listMyItems", "getItem"]
+    }
+  ]
+}

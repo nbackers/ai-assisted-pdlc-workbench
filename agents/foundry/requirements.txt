@@ -1,0 +1,3 @@
+# Only needed to run provision.py against a real Foundry project. The Node core has no dependencies.
+azure-ai-projects>=2.0
+azure-identity>=1.19

@@ -1,0 +1,40 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    { "type": "TextBlock", "text": "Gate: ${gateLabel}", "weight": "Bolder", "size": "Medium", "wrap": true },
+    { "type": "TextBlock", "text": "${itemId} ${title}", "size": "Large", "wrap": true },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Risk class", "value": "${riskClass} (${riskReasons})" },
+        { "title": "Requested by", "value": "${requester}" },
+        { "$data": "${facts}", "title": "${title}", "value": "${value}" }
+      ]
+    },
+    { "type": "TextBlock", "text": "Approvals", "weight": "Bolder", "wrap": true, "spacing": "Medium" },
+    { "type": "TextBlock", "$data": "${approvers}", "text": "${status}: ${role}", "wrap": true },
+    { "type": "TextBlock", "$when": "${findingsLine != ''}", "text": "${findingsLine}", "wrap": true },
+    { "type": "TextBlock", "$when": "${flagCount > 0}", "text": "Guards intervened ${flagCount} times on this item. Review them in the workbench before approving.", "color": "Attention", "wrap": true },
+    { "type": "TextBlock", "text": "Drafted by an agent. You decide. How much did you change the draft?", "isSubtle": true, "size": "Small", "wrap": true },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "acceptance",
+      "style": "expanded",
+      "isRequired": true,
+      "errorMessage": "Choose one",
+      "choices": [
+        { "title": "Accepted as drafted", "value": "as_is" },
+        { "title": "Minor edits", "value": "minor_edits" },
+        { "title": "Major edits", "value": "major_edits" }
+      ]
+    },
+    { "type": "Input.Text", "id": "reason", "label": "Reason (recorded on the item)", "isMultiline": true, "maxLength": 500 }
+  ],
+  "actions": [
+    { "type": "Action.Submit", "title": "Approve", "style": "positive", "data": { "verb": "gate.approve", "itemId": "${itemId}", "gate": "${gate}" } },
+    { "type": "Action.Submit", "title": "Return for rework", "style": "destructive", "data": { "verb": "gate.return", "itemId": "${itemId}", "gate": "${gate}" } },
+    { "type": "Action.OpenUrl", "title": "Open in workbench", "url": "${workbenchUrl}#item/${itemId}" }
+  ]
+}

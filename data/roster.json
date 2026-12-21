@@ -1,0 +1,15 @@
+{
+  "_note": "Synthetic approver roster for the fictional Woodgrove Bank wealth and retirement division. In a deployment this comes from Entra ID groups. Identities are role-based demo addresses, not people.",
+  "people": {
+    "product.owner.retirement@woodgrovebank.com": { "name": "Product Owner, Retirement", "roles": ["product_owner"] },
+    "product.owner.investing@woodgrovebank.com": { "name": "Product Owner, Investing", "roles": ["product_owner"] },
+    "head.of.product@woodgrovebank.com": { "name": "Head of Product", "roles": ["head_of_product"] },
+    "deputy.head.of.product@woodgrovebank.com": { "name": "Deputy Head of Product", "roles": ["head_of_product"] },
+    "product.governance@woodgrovebank.com": { "name": "Product Governance Lead", "roles": ["product_governance_lead"] },
+    "risk.partner@woodgrovebank.com": { "name": "Risk Partner", "roles": ["risk_partner"] },
+    "compliance.officer@woodgrovebank.com": { "name": "Compliance Officer", "roles": ["compliance_officer"] },
+    "privacy.officer@woodgrovebank.com": { "name": "Privacy Officer", "roles": ["privacy_officer"] },
+    "engineering.lead@woodgrovebank.com": { "name": "Engineering Lead", "roles": ["engineering_lead"] },
+    "steering.group@woodgrovebank.com": { "name": "Product Steering Group (distribution list)", "roles": [] }
+  }
+}

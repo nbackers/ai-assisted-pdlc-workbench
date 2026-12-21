@@ -1,0 +1,67 @@
+{
+  "name": "04-invented-policy-clause",
+  "description": "A clearer notice before default insurance cover lapses on inactive retirement accounts. The Compliance Reviewer cites a clause that does not exist (WG-DISC 5.3) and one it never retrieved (WG-PRIV 3.1). Both findings lose their citations and need a person. The gate is blocked until Compliance resolves them.",
+  "item": {
+    "id": "WG-104",
+    "title": "Clearer notice before insurance cover lapses on inactive accounts",
+    "requester": "product.owner.retirement@woodgrovebank.com",
+    "at": "2026-11-17T09:00:00+11:00",
+    "idea": "Customers with inactive retirement accounts lose their default insurance cover and say they were not told clearly. Redesign the notice so customers understand the cover will end and what to do to keep it.",
+    "facts": { "customer_impact": "material", "regulatory_change": false, "data_change": false, "pricing_change": false, "distribution_change": false }
+  },
+  "agents": {
+    "brief": [
+      {
+        "title": "Clearer notice before insurance cover lapses on inactive accounts",
+        "problem": "Customers with inactive accounts lose default insurance cover and complain they were not told clearly.",
+        "customer_outcome": "Customers who want to keep cover act before it ends. Measured by the opt-in rate after notice and by complaints about lapsed cover.",
+        "proposal": "Redesign the lapse notice: plain heading, the date cover ends, one action to keep it, sent by email and in the app.",
+        "target_market": "Retirement account holders with default insurance cover and an inactive account.",
+        "in_scope": ["Notice wording and layout", "In-app banner"],
+        "out_of_scope": ["Changes to insurance terms or premiums"],
+        "facts": { "customer_impact": "material", "regulatory_change": false, "data_change": false, "pricing_change": false, "distribution_change": false },
+        "suggested_risk_class": "medium",
+        "open_questions": [],
+        "related_sources": [{ "title": "Insurance lapse complaints review", "kind": "file", "reference": "Retirement ops site / Lapse complaints review.docx" }],
+        "rationale": "Material customer impact through communication about cover."
+      }
+    ],
+    "compliance": {
+      "retrieved": ["WG-DISC 2.2", "WG-DISC 3.1", "WG-CHG 2.1", "WG-PG 3.1", "WG-PG 4.1"],
+      "attempts": [
+        {
+          "findings": [
+            { "id": "F1", "area": "disclosure", "obligation": "Changed customer-facing wording about risks is approved by Compliance before publication.", "assessment": "The notice describes the risk of losing cover.", "severity": "condition", "citation": { "policy_id": "WG-DISC", "clause": "2.2" }, "quote": null },
+            { "id": "F2", "area": "disclosure", "obligation": "Notice must be sent at least 90 days before cover ends.", "assessment": "The current notice is sent 30 days before.", "severity": "blocking", "citation": { "policy_id": "WG-DISC", "clause": "5.3" }, "quote": "at least 90 days before cover ends" },
+            { "id": "F3", "area": "privacy", "obligation": "Customers are told what is collected at the point of collection.", "assessment": "The in-app banner may collect a preference.", "severity": "advisory", "citation": { "policy_id": "WG-PRIV", "clause": "3.1" }, "quote": null },
+            { "id": "F4", "area": "product_governance", "obligation": "Post-implementation review within 90 days.", "assessment": "Medium class: compare opt-in rates with the outcome in the brief.", "severity": "condition", "citation": { "policy_id": "WG-PG", "clause": "4.1" }, "quote": "within 90 days of release" },
+            { "id": "F5", "area": "change_management", "obligation": "Definition of ready applies.", "assessment": "Standard.", "severity": "advisory", "citation": { "policy_id": "WG-CHG", "clause": "2.1" }, "quote": null }
+          ],
+          "summary": "Medium class. One blocking timing requirement, two conditions.",
+          "injection_noticed": false
+        }
+      ]
+    },
+    "stories": []
+  },
+  "steps": [
+    { "do": "draft_brief", "at": "2026-11-17T09:10:00+11:00" },
+    { "do": "approve", "gate": "brief", "by": "head.of.product@woodgrovebank.com", "role": "head_of_product", "acceptance": "as_is", "at": "2026-11-17T16:00:00+11:00" },
+    { "do": "review_compliance", "at": "2026-11-17T16:05:00+11:00" },
+    { "do": "approve", "gate": "compliance", "by": "compliance.officer@woodgrovebank.com", "role": "compliance_officer", "acceptance": "as_is", "at": "2026-11-18T10:00:00+11:00" },
+    { "do": "disposition", "finding": "F2", "state": "closed", "by": "compliance.officer@woodgrovebank.com", "reason": "No such clause. Notice timing is set by the product terms (WG-DISC 4.1 covers fee changes only). Finding withdrawn.", "at": "2026-11-18T10:20:00+11:00" },
+    { "do": "disposition", "finding": "F3", "state": "closed", "by": "compliance.officer@woodgrovebank.com", "reason": "The banner collects nothing.", "at": "2026-11-18T10:21:00+11:00" },
+    { "do": "disposition", "finding": "F1", "state": "accepted", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-18T10:22:00+11:00" },
+    { "do": "disposition", "finding": "F4", "state": "accepted", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-18T10:23:00+11:00" },
+    { "do": "disposition", "finding": "F5", "state": "closed", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-18T10:24:00+11:00" },
+    { "do": "approve", "gate": "compliance", "by": "compliance.officer@woodgrovebank.com", "role": "compliance_officer", "acceptance": "major_edits", "at": "2026-11-18T10:30:00+11:00" },
+    { "do": "approve", "gate": "compliance", "by": "risk.partner@woodgrovebank.com", "role": "risk_partner", "acceptance": "minor_edits", "at": "2026-11-19T09:00:00+11:00" }
+  ],
+  "expect": {
+    "state": "COMPLIANCE_ACCEPTED",
+    "riskClass": "medium",
+    "flags_include": ["citation-invented:F2", "citation-not-retrieved:F3"],
+    "blocked_include": ["finding-needs-review:F2", "finding-needs-review:F3"],
+    "findings": { "F2": "closed", "F3": "closed", "F1": "accepted" }
+  }
+}

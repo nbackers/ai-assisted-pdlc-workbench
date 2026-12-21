@@ -1,0 +1,91 @@
+{
+  "name": "06-story-fails-definition-of-ready",
+  "description": "Online beneficiary nominations. High class. Compliance is accepted with a rollback condition. The Story Writer says its stories are ready. Code disagrees: one story has no acceptance criteria, one is not testable, one has a TBD, and no story implements the rollback condition. The ready approval and the ready card are both blocked.",
+  "item": {
+    "id": "WG-106",
+    "title": "Online beneficiary nominations",
+    "requester": "product.owner.retirement@woodgrovebank.com",
+    "at": "2026-11-24T09:00:00+11:00",
+    "idea": "Let customers nominate and update beneficiaries for their retirement account online, instead of posting a paper form. Store the beneficiary's name, date of birth and relationship.",
+    "facts": { "customer_impact": "material", "regulatory_change": false, "data_change": true, "pricing_change": false, "distribution_change": false }
+  },
+  "agents": {
+    "brief": [
+      {
+        "title": "Online beneficiary nominations",
+        "problem": "Beneficiary nominations need a paper form. Many customers never return it, and errors are found only when a claim is made.",
+        "customer_outcome": "More customers have a current, valid nomination. Measured by the share of accounts with a valid nomination and by form errors found at claim.",
+        "proposal": "An online nomination flow in the app and website, with validation, confirmation and a yearly reminder to review.",
+        "target_market": "All retirement account holders.",
+        "in_scope": ["Online nomination and update", "Confirmation statement", "Yearly review reminder"],
+        "out_of_scope": ["Binding nominations requiring witnesses"],
+        "facts": { "customer_impact": "material", "regulatory_change": false, "data_change": true, "pricing_change": false, "distribution_change": false },
+        "suggested_risk_class": "high",
+        "open_questions": [],
+        "related_sources": [{ "title": "Nomination form error analysis", "kind": "confluence_page", "reference": "WPROD/Nomination form errors" }],
+        "rationale": "New personal information about third parties, and errors affect what is paid at claim."
+      }
+    ],
+    "compliance": {
+      "retrieved": ["WG-PRIV 2.1", "WG-PRIV 2.2", "WG-CHG 3.2", "WG-DISC 2.2", "WG-PG 4.1"],
+      "attempts": [
+        {
+          "findings": [
+            { "id": "F1", "area": "privacy", "obligation": "Privacy impact assessment before build.", "assessment": "Beneficiary details are new personal information about third parties.", "severity": "blocking", "citation": { "policy_id": "WG-PRIV", "clause": "2.1" }, "quote": null },
+            { "id": "F2", "area": "privacy", "obligation": "Collect only what the stated purpose needs.", "assessment": "Date of birth is needed to identify the beneficiary at claim; nothing else should be added.", "severity": "condition", "citation": { "policy_id": "WG-PRIV", "clause": "2.2" }, "quote": null },
+            { "id": "F3", "area": "change_management", "obligation": "Tested rollback plan before release.", "assessment": "The online flow must be switchable off with the paper form still accepted.", "severity": "condition", "citation": { "policy_id": "WG-CHG", "clause": "3.2" }, "quote": null },
+            { "id": "F4", "area": "disclosure", "obligation": "Customer-facing wording approved by Compliance.", "assessment": "The explanation of non-binding nominations is customer-facing.", "severity": "condition", "citation": { "policy_id": "WG-DISC", "clause": "2.2" }, "quote": null },
+            { "id": "F5", "area": "product_governance", "obligation": "Post-implementation review within 90 days.", "assessment": "Standard for high class.", "severity": "advisory", "citation": { "policy_id": "WG-PG", "clause": "4.1" }, "quote": null }
+          ],
+          "summary": "High class. Privacy impact assessment required; three conditions.",
+          "injection_noticed": false
+        }
+      ]
+    },
+    "stories": [
+      {
+        "epics": [{ "id": "E1", "title": "Online nominations", "goal": "Customers can nominate and update beneficiaries online." }],
+        "stories": [
+          { "id": "S1", "epic_id": "E1", "title": "Nominate a beneficiary online", "user_story": "As a customer I want to nominate a beneficiary online so that I do not need a paper form.", "acceptance_criteria": [
+            { "given": "a signed-in customer with no nomination", "when": "they add a beneficiary with name, date of birth and relationship", "then": "the nomination is saved and a confirmation statement is issued within 1 business day" },
+            { "given": "a nomination form", "when": "the customer enters any field other than name, date of birth and relationship", "then": "no such field exists in the form" }
+          ], "linked_findings": ["F2"], "notes": "" },
+          { "id": "S2", "epic_id": "E1", "title": "Update an existing nomination", "user_story": "As a customer I want to update my nomination so that it stays current.", "acceptance_criteria": [], "linked_findings": [], "notes": "Same as S1." },
+          { "id": "S3", "epic_id": "E1", "title": "Nomination explanation screen", "user_story": "As a customer I want to understand what a non-binding nomination means.", "acceptance_criteria": [
+            { "given": "a customer starting a nomination", "when": "they open the explanation", "then": "the explanation is user-friendly and uses the approved wording" }
+          ], "linked_findings": ["F4"], "notes": "" },
+          { "id": "S4", "epic_id": "E1", "title": "Yearly review reminder", "user_story": "As a customer I want a yearly reminder so that I review my nomination.", "acceptance_criteria": [
+            { "given": "a nomination older than 12 months", "when": "the reminder job runs", "then": "the customer receives a reminder by the channel TBD" }
+          ], "linked_findings": [], "notes": "" }
+        ],
+        "dor_self_check": { "ready": true, "concerns": [] }
+      }
+    ]
+  },
+  "steps": [
+    { "do": "draft_brief", "at": "2026-11-24T09:10:00+11:00" },
+    { "do": "approve", "gate": "brief", "by": "head.of.product@woodgrovebank.com", "role": "head_of_product", "acceptance": "as_is", "at": "2026-11-24T14:00:00+11:00" },
+    { "do": "approve", "gate": "brief", "by": "risk.partner@woodgrovebank.com", "role": "risk_partner", "acceptance": "as_is", "at": "2026-11-25T09:00:00+11:00" },
+    { "do": "review_compliance", "at": "2026-11-25T09:05:00+11:00" },
+    { "do": "disposition", "finding": "F1", "state": "closed", "by": "privacy.officer@woodgrovebank.com", "reason": "Privacy impact assessment approved.", "at": "2026-11-27T10:00:00+11:00" },
+    { "do": "disposition", "finding": "F2", "state": "accepted", "by": "privacy.officer@woodgrovebank.com", "at": "2026-11-27T10:01:00+11:00" },
+    { "do": "disposition", "finding": "F3", "state": "accepted", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-27T11:00:00+11:00" },
+    { "do": "disposition", "finding": "F4", "state": "accepted", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-27T11:01:00+11:00" },
+    { "do": "disposition", "finding": "F5", "state": "closed", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-27T11:02:00+11:00" },
+    { "do": "approve", "gate": "compliance", "by": "compliance.officer@woodgrovebank.com", "role": "compliance_officer", "acceptance": "as_is", "at": "2026-11-27T11:10:00+11:00" },
+    { "do": "approve", "gate": "compliance", "by": "risk.partner@woodgrovebank.com", "role": "risk_partner", "acceptance": "as_is", "at": "2026-11-27T13:00:00+11:00" },
+    { "do": "approve", "gate": "compliance", "by": "privacy.officer@woodgrovebank.com", "role": "privacy_officer", "acceptance": "minor_edits", "at": "2026-11-27T15:00:00+11:00" },
+    { "do": "draft_stories", "at": "2026-11-27T15:10:00+11:00" },
+    { "do": "approve", "gate": "ready", "by": "engineering.lead@woodgrovebank.com", "role": "engineering_lead", "acceptance": "as_is", "at": "2026-11-30T10:00:00+11:00" },
+    { "do": "post_card", "gate": "ready", "target": { "type": "channel", "channel": "retirement-product-changes" }, "at": "2026-11-30T10:01:00+11:00" }
+  ],
+  "expect": {
+    "state": "STORIES_DRAFTED",
+    "riskClass": "high",
+    "dor_problems_include": ["no-acceptance-criteria:S2", "criterion-not-testable:S3", "placeholder-text:S4", "condition-not-implemented"],
+    "flags_include": ["model-dor-disagrees"],
+    "blocked_include": ["no-acceptance-criteria:S2", "criterion-not-testable:S3", "placeholder-text:S4", "condition-not-implemented"],
+    "jira": { "creates": 4, "moves": 0 },
+    "cards_posted": 0
+  }
+}

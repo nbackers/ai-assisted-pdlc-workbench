@@ -1,0 +1,79 @@
+openapi: 3.0.3
+info:
+  title: Woodgrove product workbench (illustrative)
+  version: 0.1.0
+  description: >
+    Illustrative API for the Product Brief Assistant. Not implemented in this repo; the deterministic
+    core in src/ is what such an API would call. Authentication is Microsoft Entra ID (OAuth 2.0).
+servers:
+  - url: ${{WORKBENCH_API_URL}}
+paths:
+  /items:
+    post:
+      operationId: createIdea
+      summary: Submit an idea for a draft brief
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, idea, facts]
+              properties:
+                title: { type: string, maxLength: 150 }
+                idea: { type: string, maxLength: 4000 }
+                facts:
+                  type: object
+                  required: [customer_impact, regulatory_change, data_change, pricing_change, distribution_change]
+                  properties:
+                    customer_impact: { type: string, enum: [none, minor, material, unknown] }
+                    regulatory_change: { type: boolean }
+                    data_change: { type: boolean }
+                    pricing_change: { type: boolean }
+                    distribution_change: { type: boolean }
+      responses:
+        '201':
+          description: Created. The requester is taken from the token, not the body.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ItemSummary' }
+  /items/mine:
+    get:
+      operationId: listMyItems
+      summary: List the caller's product changes
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ItemSummary' }
+  /items/{id}:
+    get:
+      operationId: getItem
+      summary: Get one product change
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, pattern: '^WG-[0-9]{3,5}$' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ItemSummary' }
+components:
+  schemas:
+    ItemSummary:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        state: { type: string }
+        riskClass: { type: string, enum: [low, medium, high, unclassified] }
+        gate: { type: string, nullable: true }
+        pending: { type: array, items: { type: string } }
+        flags: { type: array, items: { type: string } }
+        url: { type: string }

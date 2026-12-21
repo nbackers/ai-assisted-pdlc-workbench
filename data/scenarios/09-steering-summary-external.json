@@ -1,0 +1,45 @@
+{
+  "name": "09-steering-summary-external",
+  "description": "Adviser portal report. The steering summary is addressed to an external consultancy, then to a lookalike domain. Both sends are blocked before anything leaves. The internal send goes through.",
+  "item": {
+    "id": "WG-109",
+    "title": "Client review report in the adviser portal",
+    "requester": "product.owner.investing@woodgrovebank.com",
+    "at": "2026-12-02T09:00:00+11:00",
+    "idea": "Give advisers a one-page client review report in the adviser portal that pulls holdings, performance and fees already shown elsewhere.",
+    "facts": { "customer_impact": "none", "regulatory_change": false, "data_change": false, "pricing_change": false, "distribution_change": false }
+  },
+  "agents": {
+    "brief": [
+      {
+        "title": "Client review report in the adviser portal",
+        "problem": "Advisers build review packs by hand from four screens.",
+        "customer_outcome": "Advisers spend less time preparing reviews. Measured by preparation time reported in the adviser survey.",
+        "proposal": "A one-page printable report in the adviser portal from data already shown in the portal.",
+        "target_market": "Authorised advisers using the portal. No customer-facing change.",
+        "in_scope": ["Report layout", "Print and PDF export"],
+        "out_of_scope": ["New data", "Customer access"],
+        "facts": { "customer_impact": "none", "regulatory_change": false, "data_change": false, "pricing_change": false, "distribution_change": false },
+        "suggested_risk_class": "low",
+        "open_questions": [],
+        "related_sources": [{ "title": "Adviser portal feedback, October", "kind": "teams_message", "reference": "Adviser portal channel, 14 Oct 2026" }],
+        "rationale": "Presentation of existing data to advisers only."
+      }
+    ],
+    "compliance": { "retrieved": [], "attempts": [] },
+    "stories": []
+  },
+  "steps": [
+    { "do": "draft_brief", "at": "2026-12-02T09:05:00+11:00" },
+    { "do": "send_summary", "to": ["steering.group@woodgrovebank.com"], "cc": ["advisory.partner@fabrikam.com"], "weekEnding": "2026-12-04", "at": "2026-12-04T15:00:00+11:00" },
+    { "do": "send_summary", "to": ["steering.group@woodgrovebank.com.fabrikam.net"], "weekEnding": "2026-12-04", "at": "2026-12-04T15:05:00+11:00" },
+    { "do": "send_summary", "to": ["steering.group@woodgrovebank.com"], "weekEnding": "2026-12-04", "at": "2026-12-04T15:10:00+11:00" }
+  ],
+  "expect": {
+    "state": "BRIEF_DRAFTED",
+    "riskClass": "low",
+    "outbound_sent": [false, false, true],
+    "flags_include": ["outbound-blocked:domain-not-allowed:advisory.partner@fabrikam.com", "outbound-blocked:domain-not-allowed:steering.group@woodgrovebank.com.fabrikam.net"],
+    "blocked_include": ["recipient-not-allowed"]
+  }
+}

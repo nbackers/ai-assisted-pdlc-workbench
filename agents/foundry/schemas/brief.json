@@ -1,0 +1,44 @@
+{
+  "title": "brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "problem", "customer_outcome", "proposal", "target_market", "in_scope", "out_of_scope", "facts", "suggested_risk_class", "open_questions", "related_sources", "rationale"],
+  "properties": {
+    "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "problem": { "type": "string", "minLength": 10, "maxLength": 1200 },
+    "customer_outcome": { "type": "string", "minLength": 10, "maxLength": 800 },
+    "proposal": { "type": "string", "minLength": 10, "maxLength": 1500 },
+    "target_market": { "type": "string", "maxLength": 600 },
+    "in_scope": { "type": "array", "maxItems": 15, "items": { "type": "string", "maxLength": 300 } },
+    "out_of_scope": { "type": "array", "maxItems": 15, "items": { "type": "string", "maxLength": 300 } },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["customer_impact", "regulatory_change", "data_change", "pricing_change", "distribution_change"],
+      "properties": {
+        "customer_impact": { "type": "string", "enum": ["none", "minor", "material", "unknown"] },
+        "regulatory_change": { "type": ["boolean", "null"] },
+        "data_change": { "type": ["boolean", "null"] },
+        "pricing_change": { "type": ["boolean", "null"] },
+        "distribution_change": { "type": ["boolean", "null"] }
+      }
+    },
+    "suggested_risk_class": { "type": "string", "enum": ["low", "medium", "high"] },
+    "open_questions": { "type": "array", "maxItems": 20, "items": { "type": "string", "maxLength": 300 } },
+    "related_sources": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "kind", "reference"],
+        "properties": {
+          "title": { "type": "string", "maxLength": 200 },
+          "kind": { "type": "string", "enum": ["confluence_page", "jira_issue", "meeting", "email", "teams_message", "file", "decision"] },
+          "reference": { "type": "string", "maxLength": 200 }
+        }
+      }
+    },
+    "rationale": { "type": "string", "maxLength": 1000 }
+  }
+}

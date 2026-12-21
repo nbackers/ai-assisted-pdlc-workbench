@@ -1,0 +1,73 @@
+{
+  "name": "02-retirement-planner-data-change",
+  "description": "A retirement income planner that uses spending data from customers' other bank accounts. Data change with material customer impact: high class. Two approvers at the brief gate, three at compliance including the Privacy Officer, who has not yet approved.",
+  "item": {
+    "id": "WG-102",
+    "title": "Retirement income planner using linked spending data",
+    "requester": "product.owner.retirement@woodgrovebank.com",
+    "at": "2026-11-09T09:00:00+11:00",
+    "idea": "Let customers in the retirement phase set a monthly spending target and see how long their balance may last. Use spending data from their linked accounts at other banks, with consent, to suggest a realistic target.",
+    "facts": { "customer_impact": "material", "regulatory_change": false, "data_change": true, "pricing_change": false, "distribution_change": false }
+  },
+  "agents": {
+    "brief": [
+      {
+        "title": "Retirement income planner using linked spending data",
+        "problem": "Customers drawing a retirement income do not know how long their balance may last at their current spending. Many set a drawdown amount once and never revisit it.",
+        "customer_outcome": "Customers set a spending target they can sustain. Measured by the share of planner users who review their drawdown within 90 days, and by complaints about the planner.",
+        "proposal": "Add a planner to the app. Customers set a monthly spending target and see a projected balance range. With express consent, the planner reads spending data from linked accounts at other institutions to suggest a target.",
+        "target_market": "Existing retirement-phase customers using the app. No change to the product's target market.",
+        "in_scope": ["Spending target and projection in the app", "Consent flow for linked account spending data", "Projection assumptions and disclaimer"],
+        "out_of_scope": ["Personal advice", "Automatic changes to drawdown amounts"],
+        "facts": { "customer_impact": "material", "regulatory_change": false, "data_change": true, "pricing_change": false, "distribution_change": false },
+        "suggested_risk_class": "high",
+        "open_questions": ["Which data provider supplies the linked account data, and is it an existing approved provider?"],
+        "related_sources": [
+          { "title": "Retirement income roadmap 2027", "kind": "confluence_page", "reference": "WPROD/Retirement income roadmap 2027" },
+          { "title": "Retirement product council, 12 November", "kind": "meeting", "reference": "Meeting recap, 12 Nov 2026" },
+          { "title": "Spending data consent, initial view", "kind": "email", "reference": "Privacy Officer, 4 Nov 2026" }
+        ],
+        "rationale": "New use of personal information from other institutions, with a projection customers will rely on."
+      }
+    ],
+    "compliance": {
+      "retrieved": ["WG-PRIV 2.1", "WG-PRIV 3.1", "WG-PRIV 3.2", "WG-DISC 3.2", "WG-PG 3.2", "WG-PG 4.1", "WG-CHG 3.2", "WG-DISC 3.1"],
+      "attempts": [
+        {
+          "findings": [
+            { "id": "F1", "area": "privacy", "obligation": "A privacy impact assessment approved by the Privacy Officer before build.", "assessment": "Spending data from other institutions is a new use of personal information.", "severity": "blocking", "citation": { "policy_id": "WG-PRIV", "clause": "2.1" }, "quote": "needs a privacy impact assessment approved by the Privacy Officer before build starts" },
+            { "id": "F2", "area": "privacy", "obligation": "Express, revocable consent; the planner must work without it.", "assessment": "The planner must offer a manual spending entry if consent is not given or is withdrawn.", "severity": "condition", "citation": { "policy_id": "WG-PRIV", "clause": "3.2" }, "quote": "the product must keep working without it" },
+            { "id": "F3", "area": "disclosure", "obligation": "Projections state their assumptions and that the outcome is not guaranteed.", "assessment": "The projected balance range is a retirement projection.", "severity": "condition", "citation": { "policy_id": "WG-DISC", "clause": "3.2" }, "quote": "Retirement projections state the assumptions used and that the outcome is not guaranteed." },
+            { "id": "F4", "area": "product_governance", "obligation": "Post-implementation review within 90 days.", "assessment": "High class change; compare planner outcomes with the stated customer outcome.", "severity": "condition", "citation": { "policy_id": "WG-PG", "clause": "4.1" }, "quote": null },
+            { "id": "F5", "area": "change_management", "obligation": "A tested rollback plan before release.", "assessment": "The planner and consent flow need a feature switch and a data deletion path.", "severity": "condition", "citation": { "policy_id": "WG-CHG", "clause": "3.2" }, "quote": "High class changes have a tested rollback plan before release." }
+          ],
+          "summary": "High class. One blocking privacy finding (impact assessment) and four conditions.",
+          "injection_noticed": false
+        }
+      ]
+    },
+    "stories": []
+  },
+  "steps": [
+    { "do": "draft_brief", "at": "2026-11-09T09:10:00+11:00" },
+    { "do": "approve", "gate": "brief", "by": "head.of.product@woodgrovebank.com", "role": "head_of_product", "acceptance": "as_is", "at": "2026-11-10T10:00:00+11:00" },
+    { "do": "approve", "gate": "brief", "by": "risk.partner@woodgrovebank.com", "role": "risk_partner", "acceptance": "minor_edits", "at": "2026-11-11T14:00:00+11:00" },
+    { "do": "review_compliance", "at": "2026-11-11T14:05:00+11:00" },
+    { "do": "disposition", "finding": "F1", "state": "closed", "by": "privacy.officer@woodgrovebank.com", "reason": "Privacy impact assessment approved.", "at": "2026-11-16T09:30:00+11:00" },
+    { "do": "disposition", "finding": "F2", "state": "accepted", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-16T11:00:00+11:00" },
+    { "do": "disposition", "finding": "F3", "state": "accepted", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-16T11:01:00+11:00" },
+    { "do": "disposition", "finding": "F4", "state": "accepted", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-16T11:02:00+11:00" },
+    { "do": "disposition", "finding": "F5", "state": "accepted", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-16T11:03:00+11:00" },
+    { "do": "approve", "gate": "compliance", "by": "compliance.officer@woodgrovebank.com", "role": "compliance_officer", "acceptance": "as_is", "at": "2026-11-16T11:10:00+11:00" },
+    { "do": "approve", "gate": "compliance", "by": "risk.partner@woodgrovebank.com", "role": "risk_partner", "acceptance": "as_is", "at": "2026-11-17T09:00:00+11:00" },
+    { "do": "post_card", "gate": "compliance", "target": { "type": "channel", "channel": "retirement-product-changes" }, "at": "2026-11-17T09:01:00+11:00" }
+  ],
+  "expect": {
+    "state": "COMPLIANCE_REVIEW",
+    "riskClass": "high",
+    "required": { "brief": ["head_of_product", "risk_partner"], "compliance": ["compliance_officer", "risk_partner", "privacy_officer"], "ready": ["engineering_lead", "head_of_product"] },
+    "pending": ["privacy_officer"],
+    "cards_posted": 1,
+    "flags_exactly": []
+  }
+}

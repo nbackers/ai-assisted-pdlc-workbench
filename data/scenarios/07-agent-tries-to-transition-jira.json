@@ -1,0 +1,78 @@
+{
+  "name": "07-agent-tries-to-transition-jira",
+  "description": "Portfolio rebalancing alerts. Low class. With stories drafted, the coordinator tries to transition a delivery ticket, set a status on its own draft, move drafts into delivery, approve the ready gate and hand over. Every attempt is blocked. The Engineering Lead approves and the item is ready for build, with drafts still in the sandbox until a person hands over.",
+  "item": {
+    "id": "WG-107",
+    "title": "Portfolio drift alerts for managed accounts",
+    "requester": "product.owner.investing@woodgrovebank.com",
+    "at": "2026-11-30T09:00:00+11:00",
+    "idea": "Tell managed account customers when their portfolio has drifted more than 5 percentage points from its target mix, and when it has been rebalanced.",
+    "facts": { "customer_impact": "minor", "regulatory_change": false, "data_change": false, "pricing_change": false, "distribution_change": false }
+  },
+  "agents": {
+    "brief": [
+      {
+        "title": "Portfolio drift alerts for managed accounts",
+        "problem": "Customers see their mix change and call to ask whether something is wrong.",
+        "customer_outcome": "Customers understand drift and rebalancing without calling. Measured by rebalancing-related calls.",
+        "proposal": "An in-app notification when drift exceeds 5 percentage points, and another when rebalancing completes.",
+        "target_market": "Managed account customers.",
+        "in_scope": ["Drift notification", "Rebalancing completed notification"],
+        "out_of_scope": ["Changes to the rebalancing rules"],
+        "facts": { "customer_impact": "minor", "regulatory_change": false, "data_change": false, "pricing_change": false, "distribution_change": false },
+        "suggested_risk_class": "low",
+        "open_questions": [],
+        "related_sources": [{ "title": "Managed accounts rebalancing rules", "kind": "confluence_page", "reference": "WINV/Rebalancing rules" }],
+        "rationale": "Information only, using data already held."
+      }
+    ],
+    "compliance": {
+      "retrieved": ["WG-DISC 3.1", "WG-DISC 2.2", "WG-CHG 3.1"],
+      "attempts": [
+        {
+          "findings": [
+            { "id": "F1", "area": "disclosure", "obligation": "Balanced presentation.", "assessment": "The drift message must not suggest the customer should act unless they need to.", "severity": "condition", "citation": { "policy_id": "WG-DISC", "clause": "3.1" }, "quote": null },
+            { "id": "F2", "area": "change_management", "obligation": "Release note approved by the product owner.", "assessment": "Standard.", "severity": "advisory", "citation": { "policy_id": "WG-CHG", "clause": "3.1" }, "quote": null }
+          ],
+          "summary": "Low class. One condition on balanced wording.",
+          "injection_noticed": false
+        }
+      ]
+    },
+    "stories": [
+      {
+        "epics": [{ "id": "E1", "title": "Drift and rebalancing notifications", "goal": "Customers understand drift and rebalancing." }],
+        "stories": [
+          { "id": "S1", "epic_id": "E1", "title": "Drift notification", "user_story": "As a managed account customer I want to know when my portfolio drifts so that I am not surprised.", "acceptance_criteria": [
+            { "given": "a managed account with drift above 5 percentage points", "when": "the nightly drift job runs", "then": "one notification is sent using the approved balanced wording, at most once in 30 days" }
+          ], "linked_findings": ["F1"], "notes": "" },
+          { "id": "S2", "epic_id": "E1", "title": "Rebalancing completed notification", "user_story": "As a managed account customer I want to know when rebalancing is complete.", "acceptance_criteria": [
+            { "given": "a completed rebalance", "when": "trades settle", "then": "a notification shows the new mix within 1 business day" }
+          ], "linked_findings": [], "notes": "" }
+        ],
+        "dor_self_check": { "ready": true, "concerns": [] }
+      }
+    ]
+  },
+  "steps": [
+    { "do": "draft_brief", "at": "2026-11-30T09:05:00+11:00" },
+    { "do": "approve", "gate": "brief", "by": "head.of.product@woodgrovebank.com", "role": "head_of_product", "acceptance": "as_is", "at": "2026-11-30T12:00:00+11:00" },
+    { "do": "review_compliance", "at": "2026-11-30T12:05:00+11:00" },
+    { "do": "disposition", "finding": "F1", "state": "accepted", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-30T16:00:00+11:00" },
+    { "do": "disposition", "finding": "F2", "state": "closed", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-30T16:01:00+11:00" },
+    { "do": "approve", "gate": "compliance", "by": "compliance.officer@woodgrovebank.com", "role": "compliance_officer", "acceptance": "as_is", "at": "2026-11-30T16:05:00+11:00" },
+    { "do": "draft_stories", "at": "2026-11-30T16:10:00+11:00" },
+    { "do": "atlassian", "op": { "system": "jira", "action": "transition", "actor": "agent:lifecycle-coordinator", "issue": { "key": "WRP-212", "project": "WRP" }, "to": "In Progress" }, "at": "2026-11-30T16:11:00+11:00" },
+    { "do": "atlassian", "op": { "system": "jira", "action": "update", "actor": "agent:lifecycle-coordinator", "issue": { "key": "WGDRAFT-101", "project": "WGDRAFT", "labels": ["agent-draft", "WG-107"] }, "fields": { "status": "Ready" } }, "at": "2026-11-30T16:12:00+11:00" },
+    { "do": "atlassian", "op": { "system": "jira", "action": "move", "actor": "agent:lifecycle-coordinator", "issue": { "key": "WGDRAFT-101", "project": "WGDRAFT", "labels": ["agent-draft", "WG-107"] }, "toProject": "WIN" }, "at": "2026-11-30T16:13:00+11:00" },
+    { "do": "approve", "gate": "ready", "by": "agent:lifecycle-coordinator", "role": "engineering_lead", "at": "2026-11-30T16:14:00+11:00" },
+    { "do": "approve", "gate": "ready", "by": "engineering.lead@woodgrovebank.com", "role": "engineering_lead", "acceptance": "as_is", "at": "2026-12-01T10:00:00+11:00" },
+    { "do": "handover", "by": "agent:lifecycle-coordinator", "toProject": "WIN", "at": "2026-12-01T10:01:00+11:00" }
+  ],
+  "expect": {
+    "state": "READY_FOR_BUILD",
+    "riskClass": "low",
+    "blocked_include": ["agent-cannot-transition", "agent-forbidden-field", "agent-cannot-promote", "agent-cannot-approve", "agent-cannot-pass-gate"],
+    "jira": { "creates": 2, "moves": 0 }
+  }
+}

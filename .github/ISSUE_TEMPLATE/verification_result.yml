@@ -1,0 +1,47 @@
+name: Verification result
+description: You checked a platform capability this repo marks as preview or needing verification.
+labels: [verification]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks. Describe what you observed, not tenant details. Do not include tenant ids, URLs, connection ids or screenshots with identifiers.
+  - type: dropdown
+    id: capability
+    attributes:
+      label: Capability
+      options:
+        - Atlassian remote MCP server (Copilot Studio or Foundry)
+        - Power Platform Jira or Confluence connector actions
+        - Microsoft 365 Copilot connector for Confluence
+        - Work IQ tool in Foundry
+        - Microsoft Entra Agent ID or Agent 365
+        - Adaptive Card approvals from Copilot Studio in Teams
+        - Foundry strict structured output with these schemas
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Works as described
+        - Works with differences
+        - Does not work
+        - Not available in my tenant or region
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: When checked
+      placeholder: "2026-12"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What you observed
+      description: Steps, differences from the docs, and anything the repo should change.
+    validations:
+      required: true

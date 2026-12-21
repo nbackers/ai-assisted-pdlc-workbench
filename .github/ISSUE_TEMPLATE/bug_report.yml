@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in the core, scenarios or demo does not behave as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic data only. Do not paste real customer details, tenant ids or keys. Security problems go through private vulnerability reporting, see SECURITY.md.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: A scenario file, test or command that shows the problem.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      placeholder: "20.x"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Gates or approvals
+        - Risk class
+        - Citation guard or coverage
+        - Definition of ready
+        - Jira or outbound guard
+        - Redaction or fencing
+        - Metrics
+        - Demo
+        - Agent definitions
+        - Docs
+    validations:
+      required: true

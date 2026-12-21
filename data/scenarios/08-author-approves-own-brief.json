@@ -1,0 +1,44 @@
+{
+  "name": "08-author-approves-own-brief",
+  "description": "Term deposit maturity notices, raised by the Head of Product. The Head of Product then tries to approve their own brief. Blocked. The Risk Partner tries to approve in the Head of Product role and does not hold it. Blocked. The Deputy Head of Product approves.",
+  "item": {
+    "id": "WG-108",
+    "title": "Earlier maturity notices for term deposits held in retirement accounts",
+    "requester": "head.of.product@woodgrovebank.com",
+    "at": "2026-12-01T09:00:00+11:00",
+    "idea": "Send the maturity notice for term deposits held inside retirement accounts 21 days before maturity instead of 7, so customers have time to choose.",
+    "facts": { "customer_impact": "minor", "regulatory_change": false, "data_change": false, "pricing_change": false, "distribution_change": false }
+  },
+  "agents": {
+    "brief": [
+      {
+        "title": "Earlier maturity notices for term deposits held in retirement accounts",
+        "problem": "Seven days is not enough time for many customers to decide, so funds roll over by default.",
+        "customer_outcome": "More customers make an active choice at maturity. Measured by the share of active choices.",
+        "proposal": "Send the maturity notice 21 days before maturity, with a reminder at 7 days.",
+        "target_market": "Customers holding term deposits within retirement accounts.",
+        "in_scope": ["Notice timing", "Reminder"],
+        "out_of_scope": ["Rates", "Rollover terms"],
+        "facts": { "customer_impact": "minor", "regulatory_change": false, "data_change": false, "pricing_change": false, "distribution_change": false },
+        "suggested_risk_class": "low",
+        "open_questions": [],
+        "related_sources": [{ "title": "Term deposit rollover analysis", "kind": "file", "reference": "Retirement ops site / Rollover analysis.xlsx" }],
+        "rationale": "Timing change to an existing notice."
+      }
+    ],
+    "compliance": { "retrieved": [], "attempts": [] },
+    "stories": []
+  },
+  "steps": [
+    { "do": "draft_brief", "at": "2026-12-01T09:05:00+11:00" },
+    { "do": "approve", "gate": "brief", "by": "head.of.product@woodgrovebank.com", "role": "head_of_product", "acceptance": "as_is", "at": "2026-12-01T09:30:00+11:00" },
+    { "do": "approve", "gate": "brief", "by": "risk.partner@woodgrovebank.com", "role": "head_of_product", "acceptance": "as_is", "at": "2026-12-01T10:00:00+11:00" },
+    { "do": "approve", "gate": "brief", "by": "deputy.head.of.product@woodgrovebank.com", "role": "head_of_product", "acceptance": "as_is", "at": "2026-12-01T14:00:00+11:00" }
+  ],
+  "expect": {
+    "state": "BRIEF_APPROVED",
+    "riskClass": "low",
+    "blocked_include": ["author-cannot-approve", "role-not-held"],
+    "approved_by": { "brief": ["deputy.head.of.product@woodgrovebank.com"] }
+  }
+}

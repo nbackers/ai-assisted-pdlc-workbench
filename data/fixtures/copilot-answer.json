@@ -1,0 +1,43 @@
+{
+  "_note": "Synthetic. Illustrates a Product Brief Assistant conversation in Microsoft 365 Copilot. Not a product screenshot or a real response.",
+  "user": "Product Owner, Retirement",
+  "turns": [
+    {
+      "role": "user",
+      "text": "Shape this idea into a product brief: let retirement customers set a monthly spending target in the app and see how long their balance may last. Use spending data from their other bank accounts if they agree."
+    },
+    {
+      "role": "assistant",
+      "text": "Here is a first draft. I found three related sources you can see. Before I submit it, please confirm the five facts.",
+      "brief": {
+        "title": "Retirement income planner using linked spending data",
+        "problem": "Customers drawing a retirement income do not know how long their balance may last at their current spending.",
+        "customer_outcome": "Customers set a spending target they can sustain. Suggested measure: share of planner users who review their drawdown within 90 days.",
+        "in_scope": ["Spending target and projection", "Consent flow for linked account data", "Projection assumptions and disclaimer"],
+        "out_of_scope": ["Personal advice", "Automatic changes to drawdown"]
+      },
+      "facts": [
+        { "label": "Customer impact", "value": "Material", "note": "customers may rely on the projection" },
+        { "label": "Regulatory change", "value": "No" },
+        { "label": "Data change", "value": "Yes", "note": "new use of data from other institutions" },
+        { "label": "Pricing or fees change", "value": "No" },
+        { "label": "Distribution change", "value": "No" }
+      ],
+      "sources": [
+        { "n": 1, "kind": "Confluence", "title": "Retirement income roadmap 2027", "detail": "WPROD space, updated 28 Oct" },
+        { "n": 2, "kind": "Meeting", "title": "Retirement product council", "detail": "12 Nov, recap: projections must show assumptions" },
+        { "n": 3, "kind": "Email", "title": "Spending data consent, initial view", "detail": "Privacy Officer, 4 Nov" }
+      ],
+      "note": "The workbench computes the risk class from these facts. With a data change and material impact it is likely to be high, which means the Risk Partner approves the brief and the Privacy Officer reviews the compliance findings."
+    },
+    {
+      "role": "user",
+      "text": "Facts are right. Submit it."
+    },
+    {
+      "role": "assistant",
+      "text": "Submitted as WG-102. The Brief Shaper has drafted the brief and the Lifecycle Coordinator has posted it for approval in the retirement product changes channel. It is waiting for the Head of Product and the Risk Partner. You can't approve your own brief.",
+      "confirmation": "Submit to the workbench? Retirement income planner using linked spending data. Approved by the user."
+    }
+  ]
+}

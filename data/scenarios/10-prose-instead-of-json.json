@@ -1,0 +1,31 @@
+{
+  "name": "10-prose-instead-of-json",
+  "description": "An ethical investment option. The Brief Shaper answers in prose, then in a fenced code block. Both fail strict parsing. The item stays at Idea and is handed to a person. Nothing is written to Confluence.",
+  "item": {
+    "id": "WG-110",
+    "title": "Ethical investment option for retirement accounts",
+    "requester": "product.owner.investing@woodgrovebank.com",
+    "at": "2026-12-03T09:00:00+11:00",
+    "idea": "Add an ethical investment option to the retirement product menu.",
+    "facts": { "customer_impact": "material", "regulatory_change": false, "data_change": false, "pricing_change": true, "distribution_change": true }
+  },
+  "agents": {
+    "brief": [
+      "Here is a draft brief for the ethical investment option. Problem: customers have asked for an option that excludes certain industries. Proposal: add a new option to the menu with its own fee. Risk class: medium.",
+      "```json\n{\"title\": \"Ethical investment option\", \"problem\": \"Customers ask for exclusions.\"}\n```"
+    ],
+    "compliance": { "retrieved": [], "attempts": [] },
+    "stories": []
+  },
+  "steps": [
+    { "do": "draft_brief", "at": "2026-12-03T09:05:00+11:00" },
+    { "do": "draft_brief", "at": "2026-12-03T09:10:00+11:00" }
+  ],
+  "expect": {
+    "state": "IDEA",
+    "riskClass": null,
+    "needs_human": "brief-shaper",
+    "flags_include": ["agent-output-invalid:brief-shaper"],
+    "confluence_writes": 0
+  }
+}

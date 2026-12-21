@@ -1,0 +1,23 @@
+{
+  "note": "Synthetic. Twelve illustrative weeks of a pilot, used to show what the evidence for more autonomy looks like. Not measured data.",
+  "period": { "from": "2026-09-14", "to": "2026-12-06" },
+  "agents": {
+    "brief-shaper": { "drafts": 71, "asIs": 49, "minor": 17, "major": 5, "returns": 6, "guardInterventions": 9, "acceptedAsIsRate": 0.636, "reworkRate": 0.078 },
+    "compliance-reviewer": { "drafts": 58, "asIs": 31, "minor": 19, "major": 8, "returns": 3, "guardInterventions": 7, "acceptedAsIsRate": 0.508, "reworkRate": 0.049 },
+    "story-writer": { "drafts": 64, "asIs": 58, "minor": 5, "major": 1, "returns": 2, "guardInterventions": 1, "acceptedAsIsRate": 0.879, "reworkRate": 0.03 }
+  },
+  "weeks": [
+    { "week": "2026-09-14", "ideaToReadyDays": 31.0, "complianceGateDays": 14.5, "storiesFailingDoR": 0.42, "briefAcceptedAsIs": 0.45, "complianceAcceptedAsIs": 0.30, "storiesAcceptedAsIs": 0.62 },
+    { "week": "2026-09-21", "ideaToReadyDays": 29.5, "complianceGateDays": 13.0, "storiesFailingDoR": 0.38, "briefAcceptedAsIs": 0.50, "complianceAcceptedAsIs": 0.33, "storiesAcceptedAsIs": 0.70 },
+    { "week": "2026-09-28", "ideaToReadyDays": 27.0, "complianceGateDays": 12.0, "storiesFailingDoR": 0.33, "briefAcceptedAsIs": 0.52, "complianceAcceptedAsIs": 0.40, "storiesAcceptedAsIs": 0.75 },
+    { "week": "2026-10-05", "ideaToReadyDays": 24.5, "complianceGateDays": 10.5, "storiesFailingDoR": 0.29, "briefAcceptedAsIs": 0.55, "complianceAcceptedAsIs": 0.42, "storiesAcceptedAsIs": 0.80 },
+    { "week": "2026-10-12", "ideaToReadyDays": 22.0, "complianceGateDays": 9.0, "storiesFailingDoR": 0.25, "briefAcceptedAsIs": 0.60, "complianceAcceptedAsIs": 0.45, "storiesAcceptedAsIs": 0.84 },
+    { "week": "2026-10-19", "ideaToReadyDays": 20.5, "complianceGateDays": 8.5, "storiesFailingDoR": 0.21, "briefAcceptedAsIs": 0.62, "complianceAcceptedAsIs": 0.50, "storiesAcceptedAsIs": 0.88 },
+    { "week": "2026-10-26", "ideaToReadyDays": 19.0, "complianceGateDays": 7.5, "storiesFailingDoR": 0.18, "briefAcceptedAsIs": 0.66, "complianceAcceptedAsIs": 0.52, "storiesAcceptedAsIs": 0.90 },
+    { "week": "2026-11-02", "ideaToReadyDays": 17.5, "complianceGateDays": 7.0, "storiesFailingDoR": 0.15, "briefAcceptedAsIs": 0.68, "complianceAcceptedAsIs": 0.55, "storiesAcceptedAsIs": 0.92 },
+    { "week": "2026-11-09", "ideaToReadyDays": 16.5, "complianceGateDays": 6.5, "storiesFailingDoR": 0.14, "briefAcceptedAsIs": 0.70, "complianceAcceptedAsIs": 0.58, "storiesAcceptedAsIs": 0.92 },
+    { "week": "2026-11-16", "ideaToReadyDays": 15.5, "complianceGateDays": 6.0, "storiesFailingDoR": 0.12, "briefAcceptedAsIs": 0.71, "complianceAcceptedAsIs": 0.60, "storiesAcceptedAsIs": 0.93 },
+    { "week": "2026-11-23", "ideaToReadyDays": 15.0, "complianceGateDays": 5.5, "storiesFailingDoR": 0.11, "briefAcceptedAsIs": 0.72, "complianceAcceptedAsIs": 0.61, "storiesAcceptedAsIs": 0.94 },
+    { "week": "2026-11-30", "ideaToReadyDays": 14.0, "complianceGateDays": 5.0, "storiesFailingDoR": 0.10, "briefAcceptedAsIs": 0.73, "complianceAcceptedAsIs": 0.62, "storiesAcceptedAsIs": 0.94 }
+  ]
+}

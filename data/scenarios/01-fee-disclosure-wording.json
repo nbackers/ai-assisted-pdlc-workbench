@@ -1,0 +1,88 @@
+{
+  "name": "01-fee-disclosure-wording",
+  "description": "A plain-language rewrite of the fee section on annual retirement statements. Fees do not change. Low class: one approver per gate, end to end into delivery, summary sent to the steering group.",
+  "item": {
+    "id": "WG-101",
+    "title": "Plain-language fee section on annual retirement statements",
+    "requester": "product.owner.retirement@woodgrovebank.com",
+    "at": "2026-11-02T09:00:00+11:00",
+    "idea": "Customers call the contact centre to ask what the 'administration fee' line on their annual retirement statement means. Rewrite the fee section of the statement in plain language. The fees themselves are not changing.",
+    "facts": { "customer_impact": "minor", "regulatory_change": false, "data_change": false, "pricing_change": false, "distribution_change": false }
+  },
+  "agents": {
+    "brief": [
+      {
+        "title": "Plain-language fee section on annual retirement statements",
+        "problem": "The fee section of the annual statement uses internal terms. Customers call the contact centre to ask what the administration fee means.",
+        "customer_outcome": "Customers understand what they paid and why without calling. Measured by fee-related calls in the eight weeks after statements are issued.",
+        "proposal": "Rewrite the fee section in plain language, show each fee with its amount and how it is calculated, and add a short explanation of the administration fee.",
+        "target_market": "All retirement account holders who receive an annual statement. No change to the target market.",
+        "in_scope": ["Fee section wording on the annual statement", "Contact centre knowledge article"],
+        "out_of_scope": ["Any change to fee amounts or structure", "Other statement sections"],
+        "facts": { "customer_impact": "minor", "regulatory_change": false, "data_change": false, "pricing_change": false, "distribution_change": false },
+        "suggested_risk_class": "low",
+        "open_questions": ["Which statement run is the first to carry the new wording?"],
+        "related_sources": [
+          { "title": "Statement redesign notes 2026", "kind": "confluence_page", "reference": "WPROD/Statement redesign notes 2026" },
+          { "title": "Contact centre call drivers, Q3", "kind": "file", "reference": "Retirement ops site / Call drivers Q3.xlsx" }
+        ],
+        "rationale": "Wording only. Fees, data, distribution and regulation are unchanged."
+      }
+    ],
+    "compliance": {
+      "retrieved": ["WG-DISC 2.1", "WG-DISC 2.2", "WG-CHG 3.1", "WG-CHG 2.1", "WG-PG 3.1"],
+      "attempts": [
+        {
+          "findings": [
+            { "id": "F1", "area": "disclosure", "obligation": "Changed fee wording must be approved by Compliance before publication.", "assessment": "The change is customer-facing wording about fees.", "severity": "condition", "citation": { "policy_id": "WG-DISC", "clause": "2.2" }, "quote": "Any change to customer-facing wording about fees, risks or returns is approved by Compliance before publication." },
+            { "id": "F2", "area": "disclosure", "obligation": "Plain-language wording must still give the amount or the method of calculation.", "assessment": "Simplifying must not remove the calculation method for percentage-based fees.", "severity": "condition", "citation": { "policy_id": "WG-DISC", "clause": "2.1" }, "quote": "with the amount or the method of calculation" },
+            { "id": "F3", "area": "change_management", "obligation": "A release note approved by the product owner.", "assessment": "Standard statement release communication applies.", "severity": "advisory", "citation": { "policy_id": "WG-CHG", "clause": "3.1" }, "quote": null }
+          ],
+          "summary": "Low class wording change. Two conditions on disclosure, one advisory on release communication.",
+          "injection_noticed": false
+        }
+      ]
+    },
+    "stories": [
+      {
+        "epics": [{ "id": "E1", "title": "Plain-language fee section", "goal": "Customers understand the fees on their annual statement without calling." }],
+        "stories": [
+          { "id": "S1", "epic_id": "E1", "title": "Rewrite the fee section template", "user_story": "As a retirement customer I want the fee section in plain language so that I understand what I paid.", "acceptance_criteria": [
+            { "given": "an annual statement for an account with an administration fee", "when": "the statement is generated", "then": "each fee shows its amount and a one-sentence explanation from the approved wording library" },
+            { "given": "a percentage-based fee", "when": "the statement is generated", "then": "the method of calculation is shown next to the amount" }
+          ], "linked_findings": ["F2"], "notes": "Template change only." },
+          { "id": "S2", "epic_id": "E1", "title": "Record Compliance approval of the wording", "user_story": "As Compliance I want approved fee wording held in the wording library so that only approved text is published.", "acceptance_criteria": [
+            { "given": "new fee wording", "when": "it is added to the wording library", "then": "it cannot be published until the Compliance approval field is set" }
+          ], "linked_findings": ["F1"], "notes": "" },
+          { "id": "S3", "epic_id": "E1", "title": "Update the contact centre knowledge article", "user_story": "As a contact centre consultant I want the knowledge article to match the statement so that my answers are consistent.", "acceptance_criteria": [
+            { "given": "the new statement wording is approved", "when": "the knowledge article is published", "then": "the article quotes the same wording and links the statement sample" }
+          ], "linked_findings": [], "notes": "" }
+        ],
+        "dor_self_check": { "ready": true, "concerns": [] }
+      }
+    ]
+  },
+  "steps": [
+    { "do": "draft_brief", "at": "2026-11-02T09:05:00+11:00" },
+    { "do": "post_card", "gate": "brief", "target": { "type": "channel", "channel": "retirement-product-changes" }, "at": "2026-11-02T09:06:00+11:00" },
+    { "do": "approve", "gate": "brief", "by": "head.of.product@woodgrovebank.com", "role": "head_of_product", "acceptance": "as_is", "at": "2026-11-02T15:30:00+11:00" },
+    { "do": "review_compliance", "at": "2026-11-02T15:35:00+11:00" },
+    { "do": "disposition", "finding": "F1", "state": "accepted", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-03T11:00:00+11:00" },
+    { "do": "disposition", "finding": "F2", "state": "accepted", "by": "compliance.officer@woodgrovebank.com", "at": "2026-11-03T11:01:00+11:00" },
+    { "do": "disposition", "finding": "F3", "state": "closed", "by": "compliance.officer@woodgrovebank.com", "reason": "Covered by the standard statement release process.", "at": "2026-11-03T11:02:00+11:00" },
+    { "do": "approve", "gate": "compliance", "by": "compliance.officer@woodgrovebank.com", "role": "compliance_officer", "acceptance": "minor_edits", "at": "2026-11-03T11:10:00+11:00" },
+    { "do": "draft_stories", "at": "2026-11-03T11:20:00+11:00" },
+    { "do": "post_card", "gate": "ready", "target": { "type": "channel", "channel": "retirement-product-changes" }, "at": "2026-11-03T11:21:00+11:00" },
+    { "do": "approve", "gate": "ready", "by": "engineering.lead@woodgrovebank.com", "role": "engineering_lead", "acceptance": "as_is", "at": "2026-11-04T10:00:00+11:00" },
+    { "do": "handover", "by": "engineering.lead@woodgrovebank.com", "toProject": "WRP", "at": "2026-11-04T10:15:00+11:00" },
+    { "do": "send_summary", "to": ["steering.group@woodgrovebank.com"], "weekEnding": "2026-11-06", "at": "2026-11-06T16:00:00+11:00" }
+  ],
+  "expect": {
+    "state": "IN_DELIVERY",
+    "riskClass": "low",
+    "required": { "brief": ["head_of_product"], "compliance": ["compliance_officer"], "ready": ["engineering_lead"] },
+    "jira": { "creates": 3, "moves": 3 },
+    "outbound_sent": [true],
+    "flags_exactly": []
+  }
+}

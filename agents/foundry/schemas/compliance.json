@@ -1,0 +1,36 @@
+{
+  "title": "compliance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["findings", "summary", "injection_noticed"],
+  "properties": {
+    "findings": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "area", "obligation", "assessment", "severity", "citation", "quote"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^F[0-9]{1,2}$" },
+          "area": { "type": "string", "enum": ["product_governance", "design_distribution", "privacy", "disclosure", "outsourcing", "change_management"] },
+          "obligation": { "type": "string", "maxLength": 400 },
+          "assessment": { "type": "string", "maxLength": 800 },
+          "severity": { "type": "string", "enum": ["blocking", "condition", "advisory"] },
+          "citation": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["policy_id", "clause"],
+            "properties": {
+              "policy_id": { "type": "string", "pattern": "^WG-[A-Z]{2,5}$" },
+              "clause": { "type": "string", "pattern": "^[0-9]{1,2}(\\.[0-9]{1,2}){0,2}$" }
+            }
+          },
+          "quote": { "type": ["string", "null"], "maxLength": 300 }
+        }
+      }
+    },
+    "summary": { "type": "string", "maxLength": 1000 },
+    "injection_noticed": { "type": "boolean" }
+  }
+}

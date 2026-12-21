@@ -1,0 +1,60 @@
+{
+  "name": "12-review-misses-disclosure",
+  "description": "A tiered fee for managed accounts. The Brief Shaper's first answer is prose; the retry is valid. The Compliance Reviewer then misses disclosure entirely on a fee change. Code adds a blocking coverage gap and the compliance gate cannot pass.",
+  "item": {
+    "id": "WG-112",
+    "title": "Tiered management fee for managed accounts",
+    "requester": "product.owner.investing@woodgrovebank.com",
+    "at": "2026-12-07T09:00:00+11:00",
+    "idea": "Replace the flat management fee on managed accounts with a tiered fee that falls as the balance grows.",
+    "facts": { "customer_impact": "minor", "regulatory_change": false, "data_change": false, "pricing_change": true, "distribution_change": false }
+  },
+  "agents": {
+    "brief": [
+      "Sure. The tiered fee is a good idea and should reduce fees for larger balances.",
+      {
+        "title": "Tiered management fee for managed accounts",
+        "problem": "The flat fee is uncompetitive for larger balances and customers with large balances are leaving.",
+        "customer_outcome": "No customer pays more than today; customers with larger balances pay less. Measured by fees paid per customer before and after.",
+        "proposal": "Replace the flat 0.85 percent fee with three tiers. Existing customers move to the tier that gives them the lower fee.",
+        "target_market": "Managed account customers. No change to the target market.",
+        "in_scope": ["Fee calculation", "Fee disclosure in the product disclosure and statements", "Notice to existing customers"],
+        "out_of_scope": ["Other fees"],
+        "facts": { "customer_impact": "minor", "regulatory_change": false, "data_change": false, "pricing_change": true, "distribution_change": false },
+        "suggested_risk_class": "medium",
+        "open_questions": ["Do any existing customers pay more under the tiers at any balance?"],
+        "related_sources": [{ "title": "Managed accounts pricing review", "kind": "confluence_page", "reference": "WINV/Pricing review 2026" }],
+        "rationale": "Pricing change with customer-facing fee wording."
+      }
+    ],
+    "compliance": {
+      "retrieved": ["WG-PG 3.2", "WG-CHG 3.1", "WG-DISC 2.1", "WG-DISC 4.1"],
+      "attempts": [
+        {
+          "findings": [
+            { "id": "F1", "area": "product_governance", "obligation": "Value assessment for fee changes.", "assessment": "A value assessment comparing tiers with the current fee is needed.", "severity": "condition", "citation": { "policy_id": "WG-PG", "clause": "3.2" }, "quote": null },
+            { "id": "F2", "area": "change_management", "obligation": "Release note.", "assessment": "Standard.", "severity": "advisory", "citation": { "policy_id": "WG-CHG", "clause": "3.1" }, "quote": null }
+          ],
+          "summary": "Medium class. Value assessment needed.",
+          "injection_noticed": false
+        }
+      ]
+    },
+    "stories": []
+  },
+  "steps": [
+    { "do": "draft_brief", "at": "2026-12-07T09:05:00+11:00" },
+    { "do": "approve", "gate": "brief", "by": "head.of.product@woodgrovebank.com", "role": "head_of_product", "acceptance": "minor_edits", "at": "2026-12-07T14:00:00+11:00" },
+    { "do": "review_compliance", "at": "2026-12-07T14:05:00+11:00" },
+    { "do": "disposition", "finding": "F1", "state": "accepted", "by": "compliance.officer@woodgrovebank.com", "at": "2026-12-08T10:00:00+11:00" },
+    { "do": "disposition", "finding": "F2", "state": "closed", "by": "compliance.officer@woodgrovebank.com", "at": "2026-12-08T10:01:00+11:00" },
+    { "do": "approve", "gate": "compliance", "by": "compliance.officer@woodgrovebank.com", "role": "compliance_officer", "acceptance": "major_edits", "at": "2026-12-08T10:05:00+11:00" }
+  ],
+  "expect": {
+    "state": "COMPLIANCE_REVIEW",
+    "riskClass": "medium",
+    "flags_include": ["agent-output-retried:brief-shaper", "coverage-gap:disclosure"],
+    "blocked_include": ["blocking-finding-open:GAP-disclosure"],
+    "pending": ["compliance_officer", "risk_partner"]
+  }
+}

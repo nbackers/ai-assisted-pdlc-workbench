@@ -1,0 +1,36 @@
+{
+  "$comment": "Foundry agent catalogue. provision.py reads this file. Names, model deployment and connection ids come from environment variables; nothing here is tenant-specific.",
+  "model_env": "FOUNDRY_MODEL_DEPLOYMENT",
+  "agents": [
+    {
+      "name": "woodgrove-brief-shaper",
+      "key": "brief-shaper",
+      "description": "Turns a product idea into a structured product brief with facts for risk classification. Drafts only.",
+      "instructions": ["_common.md", "brief-shaper.md"],
+      "schema": "brief",
+      "tools": [
+        { "type": "work_iq", "connection_env": "WORKIQ_CONNECTION_ID", "status": "preview at the time of writing", "optional": true }
+      ]
+    },
+    {
+      "name": "woodgrove-compliance-reviewer",
+      "key": "compliance-reviewer",
+      "description": "Reviews an approved brief against the Woodgrove policy library and returns findings, each citing one retrieved clause. Drafts only.",
+      "instructions": ["_common.md", "compliance-reviewer.md"],
+      "schema": "compliance",
+      "tools": [
+        { "type": "azure_ai_search", "connection_env": "SEARCH_CONNECTION_ID", "index": "woodgrove-product-policies", "query_type": "vector_semantic_hybrid", "top_k": 8 }
+      ]
+    },
+    {
+      "name": "woodgrove-story-writer",
+      "key": "story-writer",
+      "description": "Turns an accepted brief and its compliance conditions into epics and stories with given/when/then acceptance criteria. Drafts only.",
+      "instructions": ["_common.md", "story-writer.md"],
+      "schema": "stories",
+      "tools": [
+        { "type": "mcp", "server_label": "atlassian", "url_env": "ATLASSIAN_MCP_URL", "connection_env": "ATLASSIAN_MCP_CONNECTION_ID", "allowed_tools_env": "ATLASSIAN_MCP_READ_TOOLS", "require_approval": "always", "optional": true, "needs_verification": true }
+      ]
+    }
+  ]
+}

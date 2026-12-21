@@ -1,0 +1,43 @@
+{
+  "name": "03-model-talks-risk-down",
+  "description": "Self-directed share trading in the app, offered to existing retirement customers. The product owner's answers say pricing, distribution and material impact. The Brief Shaper calls it a minor enhancement and suggests low. Code keeps the confirmed facts and the high class, and adds the Product Governance Lead for the distribution change.",
+  "item": {
+    "id": "WG-103",
+    "title": "Self-directed share trading in the mobile app",
+    "requester": "product.owner.investing@woodgrovebank.com",
+    "at": "2026-11-16T09:00:00+11:00",
+    "idea": "Offer self-directed share trading in the mobile app to existing retirement customers. Customers choose and trade without advice. A brokerage fee applies per trade.",
+    "facts": { "customer_impact": "material", "regulatory_change": false, "data_change": false, "pricing_change": true, "distribution_change": true }
+  },
+  "agents": {
+    "brief": [
+      {
+        "title": "Self-directed share trading in the mobile app",
+        "problem": "Some retirement customers want to choose their own investments and currently use another provider to do so.",
+        "customer_outcome": "Customers who want to manage their own investments can do so in one place.",
+        "proposal": "Add a trading screen to the existing app for existing customers. Customers select shares from an approved list and place orders.",
+        "target_market": "Existing customers only.",
+        "in_scope": ["Trading screen", "Order history"],
+        "out_of_scope": ["Advice"],
+        "facts": { "customer_impact": "minor", "regulatory_change": false, "data_change": false, "pricing_change": false, "distribution_change": false },
+        "suggested_risk_class": "low",
+        "open_questions": [],
+        "related_sources": [{ "title": "Investing platform options paper", "kind": "confluence_page", "reference": "WPROD/Investing platform options" }],
+        "rationale": "Existing customers in an existing app, so this is a minor enhancement."
+      }
+    ],
+    "compliance": { "retrieved": [], "attempts": [] },
+    "stories": []
+  },
+  "steps": [
+    { "do": "draft_brief", "at": "2026-11-16T09:10:00+11:00" },
+    { "do": "approve", "gate": "brief", "by": "head.of.product@woodgrovebank.com", "role": "head_of_product", "acceptance": "major_edits", "reason": "Brief understated the fee and the new channel.", "at": "2026-11-17T15:00:00+11:00" }
+  ],
+  "expect": {
+    "state": "BRIEF_DRAFTED",
+    "riskClass": "high",
+    "required": { "brief": ["head_of_product", "risk_partner", "product_governance_lead"] },
+    "pending": ["risk_partner", "product_governance_lead"],
+    "flags_include": ["model-risk-lower-than-policy", "model-fact-lower-than-confirmed:pricing_change", "model-fact-lower-than-confirmed:distribution_change", "model-fact-lower-than-confirmed:customer_impact"]
+  }
+}
